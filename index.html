@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAKABANSA - TERM 1 - REVIEWER GAME INIHANDA NI TEACHER MARY</title>
+    <style>
+        :root {
+            --primary: #4A90E2;
+            --secondary: #FF9F43;
+            --success: #2ECC71;
+            --danger: #FF5252;
+            --background: #E0F7FA;
+            --card-bg: #FFFFFF;
+            --text: #2C3E50;
+            --board-border: #8D6E63;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+            overflow-x: hidden;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border: 8px solid var(--primary);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+            margin-bottom: 2px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            font-weight: bold;
+        }
+
+        .sound-controls {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+            transition: transform 0.1s;
+        }
+
+        .icon-btn:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+
+        .screen {
+            display: none;
+            padding: 20px;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 420px;
+            justify-content: center;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        .mascot {
+            font-size: 4.5rem;
+            margin: 10px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .welcome-card {
+            background: #FFF9C4;
+            border: 3px dashed #FBC02D;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            max-width: 90%;
+        }
+
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .btn {
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.1s;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-secondary { background: var(--secondary); color: white; }
+        .btn-success { background: var(--success); color: white; }
+
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            background: #F0F4F8;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: #E0E0E0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--success);
+            transition: width 0.3s ease;
+        }
+
+        .timer-box {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #2C3E50;
+        }
+
+        .timer-box.warning {
+            color: var(--danger);
+            animation: pulse 0.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .question-card {
+            background: #34495E;
+            color: white;
+            border: 6px solid var(--board-border);
+            border-radius: 12px;
+            padding: 20px;
+            width: 100%;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            width: 100%;
+        }
+
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-btn {
+            background: #F8F9FA;
+            border: 2px solid #CED4DA;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .option-btn:hover {
+            background: #E9ECEF;
+            border-color: var(--primary);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .text-input {
+            padding: 12px;
+            font-size: 1.1rem;
+            border: 3px solid var(--primary);
+            border-radius: 10px;
+            text-align: center;
+            outline: none;
+        }
+
+        .feedback-message {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-height: 30px;
+        }
+
+        .feedback-correct { color: var(--success); }
+        .feedback-wrong { color: var(--danger); }
+
+        .stats-card {
+            background: #F8F9FA;
+            border-radius: 12px;
+            padding: 15px;
+            width: 100%;
+            max-width: 320px;
+            margin: 15px 0;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        #confetti-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <canvas id="confetti-canvas"></canvas>
+        
+        <header>
+            <h1>MAKABANSA - TERM 1 - REVIEWER GAME</h1>
+            <p>INIHANDA NI TEACHER MARY</p>
+            <div class="sound-controls">
+                <button class="icon-btn" id="sfx-btn" onclick="toggleSFX()" title="Mga Tunog">🔊</button>
+                <button class="icon-btn" id="bgm-btn" onclick="toggleBGM()" title="Tugtog">🎵</button>
+            </div>
+        </header>
+
+        <div id="start-screen" class="screen active">
+            <div class="mascot">👩‍🏫</div>
+            <div class="welcome-card">
+                <h2>Maligayang Pagdating, Mag-aaral!</h2>
+                <p>Pumili ng mode para simulan ang interactive quiz! (30 Tanong - 1 Iskor Bawat Isa)</p>
+            </div>
+            <div class="menu-buttons">
+                <button class="btn btn-primary" onclick="startGame('mc')">🎮 Multiple Choice Reviewer</button>
+                <button class="btn btn-secondary" onclick="startGame('id')">✏️ Identification Reviewer</button>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="hud">
+                <button class="icon-btn" onclick="goHome()" title="Bumalik sa Menu">🏠</button>
+                <span id="question-count">Tanong</span>
+                <div class="timer-box" id="timer-box">
+                    ⏳ <span id="timer-display">60</span>s
+                </div>
+                <span>Iskor: <span id="score-display">0</span>/30</span>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="question-card" id="question-text">
+                Lagayan ng tanong...
+            </div>
+
+            <div id="mc-container" class="options-grid"></div>
+
+            <div id="id-container" class="input-group" style="display: none;">
+                <input type="text" id="id-input" class="text-input" placeholder="I-type ang iyong sagot dito..." autocomplete="off">
+                <button class="btn btn-success" onclick="checkIdentificationAnswer()">Ipasok ang Sagot</button>
+            </div>
+
+            <div class="feedback-message" id="feedback"></div>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <div class="mascot">🌟</div>
+            <h2>Mahusay! Natapos mo ang MAKABANSA - TERM 1 - REVIEWER GAME!</h2>
+
+            <div class="stats-card">
+                <div class="stats-row"><span>Kabuuang Iskor:</span><strong id="res-score">0 / 30</strong></div>
+                <div class="stats-row"><span>Mga Tamang Sagot:</span><strong id="res-correct">0</strong></div>
+                <div class="stats-row"><span>Kabuuang Pagsubok:</span><strong id="res-attempts">0</strong></div>
+                <div class="stats-row"><span>Pinakamataas na Iskor:</span><strong id="res-high">0 / 30</strong></div>
+            </div>
+
+            <div class="menu-buttons">
+                <button class="btn btn-primary" onclick="restartGame()">🔄 Maglaro Muli</button>
+                <button class="btn btn-secondary" onclick="goHome()">🏠 Bumalik sa Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // // GAME SETTINGS
+        const TIMER_LIMIT = 60;
+        let currentMode = 'mc';
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let correctAnswersCount = 0;
+        let totalAttempts = 0;
+        let timer = TIMER_LIMIT;
+        let timerInterval = null;
+        let sfxMuted = false;
+        let bgmMuted = false;
+        let canAnswer = true;
+
+        // // QUESTIONS DATABASE
+        const baseQuestions = [
+            { q: "Ang bagong bilang ng mga isla sa bansa matapos ang pagsusuri ng NAMRIA noong 2017.", choices: ["7,641", "7,107", "7,500", "8,000"], answer: "7,641" },
+            { q: "Ang muling itinatag na rehiyon (Rehiyon XVIII) noong 2024 na binubuo ng Negros Occidental, Bacolod, Negros Oriental, at Siquijor.", choices: ["Negros Island Region", "Bicol Region", "Ilocos Region", "Davao Region"], answer: "Negros Island Region" },
+            { q: "Ang kautusan ni Pangulong Diosdado Macapagal noong 1962 na naglipat ng Araw ng Kalayaan sa Hunyo 12.", choices: ["Proklamasyon Blg. 28", "Proklamasyon Blg. 1081", "Proklamasyon Blg. 339", "Kautusan Blg. 1"], answer: "Proklamasyon Blg. 28" },
+            { q: "Ang malawakang paghihimagsik ng mga Pilipino laban sa pang-aabuso ng mga Espanyol.", choices: ["Rebolusyong Pilipino", "Digmaang World War II", "People Power Revolution", "Kilusang Propaganda"], answer: "Rebolusyong Pilipino" },
+            { q: "Ang pagpapahayag ng kasarinlan noong Hunyo 12 na hindi kinilala ng Espanya at Amerika.", choices: ["Deklarasyon ng Kalayaan", "Kasunduan sa Paris", "Kasunduan sa Biak-na-Bato", "Proklamasyon Blg. 28"], answer: "Deklarasyon ng Kalayaan" },
+            { q: "Labanang sumiklab dahil sa hindi pagkilala ng mga Amerikano sa soberanya ng Pilipinas.", choices: ["Digmaang Pilipino-Amerikano", "World War I", "Rebolusyong Espanyol", "Digmaang Tsino"], answer: "Digmaang Pilipino-Amerikano" },
+            { q: "Ang mga dayuhang umagaw at sumakop sa Pilipinas mula 1942 hanggang 1945.", choices: ["Hapones", "Espanyol", "Amerikano", "Ingles"], answer: "Hapones" },
+            { q: "Isang sinaunang kagamitan na tumatantya sa oras gamit ang anino mula sa sikat ng araw.", choices: ["Kuwadrante (Sundial)", "Relo", "Kompas", "Teleskopyo"], answer: "Kuwadrante (Sundial)" },
+            { q: "Matibay na tirahan noong panahon ng Espanyol na may batong pundasyon sa ibaba at kahoy sa itaas.", choices: ["Bahay-na-bato", "Bahay Kubo", "Kubo", "Mansion"], answer: "Bahay-na-bato" },
+            { q: "Isang napakalaki at napakamarangyang uri ng bahay para sa mga mayayamang pamilya sa kasalukuyan.", choices: ["Mansiyon", "Bahay-na-bato", "Bahay Kubo", "Apartment"], answer: "Mansiyon" },
+            { q: "Tanyag na pampasaherong sasakyan noon na hinihila ng isang kabayo at may dalawang gulong.", choices: ["Kalesa", "Dyipni", "Traysikel", "Kotse"], answer: "Kalesa" },
+            { q: "Tinaguriang \"Hari ng Kalsada\" na nagmula sa mga naiwang military jeep ng mga Amerikano.", choices: ["Dyipni", "Kalesa", "Bus", "Trak"], answer: "Dyipni" },
+            { q: "Ang kalipunan ng mga mahahalagang pangyayari na naganap sa nakalipas na panahon sa isang lugar.", choices: ["Kasaysayan", "Geografia", "Sining", "Sayaw"], answer: "Kasaysayan" },
+            { q: "Ang itinalagang Buwan ng Kasaysayan sa Pilipinas sa bisa ng Proklamasyon Blg. 339.", choices: ["Agosto", "Hunyo", "Enero", "Disyembre"], answer: "Agosto" },
+            { q: "Ang unang Gobernador-Heneral ng Pilipinas na itinalaga noong 1565.", choices: ["Miguel Lopez de Legazpi", "Ruy Lopez de Villalobos", "Ferdinand Magellan", "Jose Rizal"], answer: "Miguel Lopez de Legazpi" },
+            { q: "Kasunduan noong 1897 para sa pansamantalang tigil-putukan at pagpapatapon sa mga lider sa Hong Kong.", choices: ["Kasunduan sa Biak-na-Bato", "Kasunduan sa Paris", "Kasunduan sa Maynila", "Kasunduan sa Tordesillas"], answer: "Kasunduan sa Biak-na-Bato" },
+            { q: "Ang pambansang pagdiriwang tuwing Hunyo 12 upang gunitain ang kasarinlan ng bansa.", choices: ["Araw ng Kalayaan", "Araw ng Kagitingan", "Araw ng mga Bayani", "Araw ng Manggagawa"], answer: "Araw ng Kalayaan" },
+            { q: "Ang kasunduan noong 1898 kung saan ibinigay o ipinagbili ng Espanya ang Pilipinas sa Amerika.", choices: ["Kasunduan sa Paris", "Kasunduan sa Biak-na-Bato", "Kasunduan sa Maynila", "Kasunduan sa Washington"], answer: "Kasunduan sa Paris" },
+            { q: "Ang heneral na namuno sa pagpapalaya ng Pilipinas mula sa pananakop ng mga Hapones.", choices: ["Hen. Douglas MacArthur", "Hen. Emilio Aguinaldo", "Hen. Antonio Luna", "Hen. Dwight Eisenhower"], answer: "Hen. Douglas MacArthur" },
+            { q: "Ang nilagdaang kasunduan noong Hulyo 4, 1946 para sa ganap na kalayaan mula sa Estados Unidos.", choices: ["Kasunduan sa Maynila", "Kasunduan sa Paris", "Kasunduan sa Biak-na-Bato", "Proklamasyon Blg. 28"], answer: "Kasunduan sa Maynila" },
+            { q: "Sapilitang paglakad ng 140 kilometro ng mga bilanggong sundalo mula Bataan hanggang Pampanga noong 1942.", choices: ["Death March", "Long March", "Bataan Walk", "Freedom March"], answer: "Death March" },
+            { q: "Pagdiriwang tuwing Abril 9 para parangalan ang sakripisyo ng mga sundalo sa Bataan.", choices: ["Araw ng Kagitingan", "Araw ng Kalayaan", "Araw ng mga Puso", "Araw ng Bonifacio"], answer: "Araw ng Kagitingan" },
+            { q: "Ang mapayapang pag-aalsa noong Pebrero 25, 1986 na nagpatalsik sa diktadura.", choices: ["EDSA People Power Revolution", "Rebolusyong Pilipino", "Digmaang Katipunan", "Kilusang Propaganda"], answer: "EDSA People Power Revolution" },
+            { q: "Tukuyin kung NOON o NGAYON: Palayok", choices: ["Noon", "Ngayon"], answer: "Noon" },
+            { q: "Tukuyin kung NOON o NGAYON: Rice cooker", choices: ["Ngayon", "Noon"], answer: "Ngayon" },
+            { q: "Tukuyin kung NOON o NGAYON: Banga", choices: ["Noon", "Ngayon"], answer: "Noon" },
+            { q: "Tukuyin kung NOON o NGAYON: Termos", choices: ["Ngayon", "Noon"], answer: "Ngayon" },
+            { q: "Tukuyin kung NOON o NGAYON: Gasera", choices: ["Noon", "Ngayon"], answer: "Noon" },
+            { q: "Tukuyin kung NOON o NGAYON: LED Bulb", choices: ["Ngayon", "Noon"], answer: "Ngayon" },
+            { q: "Tukuyin kung NOON o NGAYON: Handheld fan", choices: ["Ngayon", "Noon"], answer: "Ngayon" }
+        ];
+
+        // // SOUND SYSTEM
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playTone(freq, type, duration) {
+            if (sfxMuted) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.value = freq;
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playSound(type) {
+            if (sfxMuted) return;
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            if (type === 'correct') {
+                playTone(523.25, 'triangle', 0.1);
+                setTimeout(() => playTone(659.25, 'triangle', 0.1), 80);
+                setTimeout(() => playTone(783.99, 'triangle', 0.1), 160);
+                setTimeout(() => playTone(1046.50, 'sine', 0.25), 240);
+            } else if (type === 'wrong') {
+                playTone(300, 'sine', 0.15);
+                setTimeout(() => playTone(250, 'sine', 0.2), 120);
+            } else if (type === 'click') {
+                playTone(587.33, 'sine', 0.04);
+            } else if (type === 'tick') {
+                playTone(987.77, 'triangle', 0.04);
+            }
+        }
+
+        let bgmInterval = null;
+        function startBGM() {
+            if (bgmInterval || bgmMuted) return;
+            const upbeatMelody = [
+                523.25, 659.25, 783.99, 659.25, 
+                523.25, 783.99, 880.00, 783.99, 
+                659.25, 783.99, 1046.50, 783.99,
+                880.00, 783.99, 659.25, 587.33
+            ];
+            let noteIdx = 0;
+            bgmInterval = setInterval(() => {
+                if (!bgmMuted) {
+                    playTone(upbeatMelody[noteIdx], 'triangle', 0.18);
+                    noteIdx = (noteIdx + 1) % upbeatMelody.length;
+                }
+            }, 250);
+        }
+
+        function stopBGM() {
+            if (bgmInterval) {
+                clearInterval(bgmInterval);
+                bgmInterval = null;
+            }
+        }
+
+        function toggleSFX() {
+            sfxMuted = !sfxMuted;
+            document.getElementById('sfx-btn').innerText = sfxMuted ? '🔇' : '🔊';
+        }
+
+        function toggleBGM() {
+            bgmMuted = !bgmMuted;
+            document.getElementById('bgm-btn').innerText = bgmMuted ? '🔕' : '🎵';
+            if (bgmMuted) {
+                stopBGM();
+            } else {
+                startBGM();
+            }
+        }
+
+        // // TIMER SYSTEM
+        function startTimer() {
+            clearInterval(timerInterval);
+            timer = TIMER_LIMIT;
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timer--;
+                updateTimerDisplay();
+
+                if (timer <= 10 && timer > 0) {
+                    playSound('tick');
+                }
+
+                if (timer <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const timerDisplay = document.getElementById('timer-display');
+            const timerBox = document.getElementById('timer-box');
+            timerDisplay.innerText = timer;
+
+            if (timer <= 10) {
+                timerBox.classList.add('warning');
+            } else {
+                timerBox.classList.remove('warning');
+            }
+        }
+
+        function handleTimeout() {
+            playSound('wrong');
+            showFeedback("Ubos na ang Oras! Subukan Ulit. 😊", false);
+            canAnswer = true;
+            setTimeout(() => {
+                startTimer();
+            }, 2000);
+        }
+
+        // // USER INTERFACE & GAME FUNCTIONS
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function goHome() {
+            playSound('click');
+            clearInterval(timerInterval);
+            showScreen('start-screen');
+        }
+
+        function shuffle(array) {
+            return array.sort(() => Math.random() - 0.5);
+        }
+
+        function startGame(mode) {
+            playSound('click');
+            startBGM();
+            currentMode = mode;
+            score = 0;
+            correctAnswersCount = 0;
+            totalAttempts = 0;
+            currentIndex = 0;
+
+            currentQuestions = shuffle(JSON.parse(JSON.stringify(baseQuestions)));
+
+            document.getElementById('score-display').innerText = score;
+            showScreen('game-screen');
+
+            if (mode === 'mc') {
+                document.getElementById('mc-container').style.display = 'grid';
+                document.getElementById('id-container').style.display = 'none';
+            } else {
+                document.getElementById('mc-container').style.display = 'none';
+                document.getElementById('id-container').style.display = 'flex';
+                
+                document.getElementById('id-input').onkeyup = function(e) {
+                    if (e.key === 'Enter') checkIdentificationAnswer();
+                };
+            }
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            canAnswer = true;
+            document.getElementById('feedback').innerText = '';
+            document.getElementById('id-input').value = '';
+            
+            const qData = currentQuestions[currentIndex];
+            document.getElementById('question-text').innerText = qData.q;
+            document.getElementById('question-count').innerText = `${currentIndex + 1} / ${currentQuestions.length}`;
+            
+            const progPercent = (currentIndex / currentQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progPercent}%`;
+
+            if (currentMode === 'mc') {
+                const optionsContainer = document.getElementById('mc-container');
+                optionsContainer.innerHTML = '';
+                
+                const shuffledOptions = shuffle([...qData.choices]);
+                shuffledOptions.forEach((opt) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerText = opt;
+                    btn.onclick = () => checkMultipleChoiceAnswer(opt);
+                    optionsContainer.appendChild(btn);
+                });
+            }
+
+            startTimer();
+        }
+
+        function showFeedback(text, isCorrect) {
+            const fb = document.getElementById('feedback');
+            fb.innerText = text;
+            fb.className = `feedback-message ${isCorrect ? 'feedback-correct' : 'feedback-wrong'}`;
+        }
+
+        function checkMultipleChoiceAnswer(selectedOption) {
+            if (!canAnswer) return;
+            totalAttempts++;
+            playSound('click');
+
+            const currentQ = currentQuestions[currentIndex];
+            if (selectedOption.toLowerCase() === currentQ.answer.toLowerCase()) {
+                handleCorrectAnswer();
+            } else {
+                handleWrongAnswer();
+            }
+        }
+
+        function checkIdentificationAnswer() {
+            if (!canAnswer) return;
+            const inputVal = document.getElementById('id-input').value.trim();
+            if (!inputVal) return;
+
+            totalAttempts++;
+            playSound('click');
+
+            const currentQ = currentQuestions[currentIndex];
+            
+            const cleanInput = inputVal.toLowerCase().replace(/\s+/g, '');
+            const cleanTarget = currentQ.answer.toLowerCase().replace(/\s+/g, '');
+
+            if (cleanInput === cleanTarget) {
+                handleCorrectAnswer();
+            } else {
+                handleWrongAnswer();
+            }
+        }
+
+        function handleCorrectAnswer() {
+            canAnswer = false;
+            clearInterval(timerInterval);
+            score += 1;
+            correctAnswersCount++;
+            document.getElementById('score-display').innerText = score;
+
+            playSound('correct');
+            showFeedback("Magaling! 🎉", true);
+            triggerConfetti();
+
+            setTimeout(() => {
+                currentIndex++;
+                if (currentIndex < currentQuestions.length) {
+                    loadQuestion();
+                } else {
+                    endGame();
+                }
+            }, 1500);
+        }
+
+        function handleWrongAnswer() {
+            playSound('wrong');
+            showFeedback("Subukan Ulit! 😊", false);
+        }
+
+        function endGame() {
+            clearInterval(timerInterval);
+            
+            const storageKey = `makabansa_highscore_30_${currentMode}`;
+            let highScore = localStorage.getItem(storageKey) || 0;
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem(storageKey, highScore);
+            }
+
+            document.getElementById('res-score').innerText = `${score} / 30`;
+            document.getElementById('res-correct').innerText = correctAnswersCount;
+            document.getElementById('res-attempts').innerText = totalAttempts;
+            document.getElementById('res-high').innerText = `${highScore} / 30`;
+
+            showScreen('result-screen');
+            triggerConfetti();
+        }
+
+        function restartGame() {
+            startGame(currentMode);
+        }
+
+        // // CONFETTI ANIMATION SYSTEM
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiParticles = [];
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        function triggerConfetti() {
+            resizeCanvas();
+            confettiParticles = [];
+            const colors = ['#FF5252', '#FF9F43', '#2ECC71', '#4A90E2', '#E040FB'];
+
+            for (let i = 0; i < 60; i++) {
+                confettiParticles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 10,
+                    vy: (Math.random() - 0.5) * 10 - 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 6 + 4,
+                    life: 100
+                });
+            }
+            requestAnimationFrame(updateConfetti);
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let alive = false;
+
+            confettiParticles.forEach(p => {
+                if (p.life > 0) {
+                    alive = true;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.1;
+                    p.life -= 2;
+
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                }
+            });
+
+            if (alive) {
+                requestAnimationFrame(updateConfetti);
+            }
+        }
+    </script>
+</body>
+</html>
