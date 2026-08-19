@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMPUTER 3 - TERM 1 - REVIEWER GAME PREPARED BY TEACHER MARY</title>
+    <style>
+        /* CSS STYLES */
+        :root {
+            --primary: #4A90E2;
+            --secondary: #FF9F43;
+            --success: #2ECC71;
+            --danger: #FF5252;
+            --background: #E0F7FA;
+            --card-bg: #FFFFFF;
+            --text: #2C3E50;
+            --board-border: #8D6E63;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+            overflow-x: hidden;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border: 8px solid var(--primary);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+            margin-bottom: 2px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            font-weight: bold;
+        }
+
+        .sound-controls {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+            transition: transform 0.1s;
+        }
+
+        .icon-btn:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+
+        /* SCREENS */
+        .screen {
+            display: none;
+            padding: 20px;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 420px;
+            justify-content: center;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* START SCREEN */
+        .mascot {
+            font-size: 4.5rem;
+            margin: 10px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .welcome-card {
+            background: #FFF9C4;
+            border: 3px dashed #FBC02D;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            max-width: 90%;
+        }
+
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .btn {
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.1s;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-secondary { background: var(--secondary); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+
+        /* GAMEPLAY HUD */
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            background: #F0F4F8;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: #E0E0E0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--success);
+            transition: width 0.3s ease;
+        }
+
+        .timer-box {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #2C3E50;
+        }
+
+        .timer-box.warning {
+            color: var(--danger);
+            animation: pulse 0.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        /* QUESTION BOX */
+        .question-card {
+            background: #34495E;
+            color: white;
+            border: 6px solid var(--board-border);
+            border-radius: 12px;
+            padding: 20px;
+            width: 100%;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* OPTIONS & INPUT */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            width: 100%;
+        }
+
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-btn {
+            background: #F8F9FA;
+            border: 2px solid #CED4DA;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .option-btn:hover {
+            background: #E9ECEF;
+            border-color: var(--primary);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .text-input {
+            padding: 12px;
+            font-size: 1.1rem;
+            border: 3px solid var(--primary);
+            border-radius: 10px;
+            text-align: center;
+            outline: none;
+        }
+
+        /* FEEDBACK OVERLAY */
+        .feedback-message {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-height: 30px;
+        }
+
+        .feedback-correct { color: var(--success); }
+        .feedback-wrong { color: var(--danger); }
+
+        /* RESULTS SCREEN */
+        .stats-card {
+            background: #F8F9FA;
+            border-radius: 12px;
+            padding: 15px;
+            width: 100%;
+            max-width: 320px;
+            margin: 15px 0;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        /* CONFETTI CANVAS */
+        #confetti-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <canvas id="confetti-canvas"></canvas>
+        
+        <!-- HEADER -->
+        <header>
+            <h1>COMPUTER 3 - TERM 1 - REVIEWER GAME</h1>
+            <p>PREPARED BY TEACHER MARY</p>
+            <div class="sound-controls">
+                <button class="icon-btn" id="sfx-btn" onclick="toggleSFX()" title="Sound Effects">🔊</button>
+                <button class="icon-btn" id="bgm-btn" onclick="toggleBGM()" title="Background Music">🎵</button>
+            </div>
+        </header>
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="screen active">
+            <div class="mascot">👩‍🏫</div>
+            <div class="welcome-card">
+                <h2>Welcome Students!</h2>
+                <p>Select a mode below to test your computer skills! (30 Questions - 1 Point Each)</p>
+            </div>
+            <div class="menu-buttons">
+                <button class="btn btn-primary" onclick="startGame('mc')">🎮 Multiple Choice Reviewer</button>
+                <button class="btn btn-secondary" onclick="startGame('id')">✏️ Identification Reviewer</button>
+            </div>
+        </div>
+
+        <!-- GAMEPLAY SCREEN -->
+        <div id="game-screen" class="screen">
+            <div class="hud">
+                <button class="icon-btn" onclick="goHome()" title="Home Screen">🏠</button>
+                <span id="question-count">Q 1/30</span>
+                <div class="timer-box" id="timer-box">
+                    ⏳ <span id="timer-display">60</span>s
+                </div>
+                <span>Score: <span id="score-display">0</span>/30</span>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="question-card" id="question-text">
+                Question goes here...
+            </div>
+
+            <!-- Multiple Choice Container -->
+            <div id="mc-container" class="options-grid"></div>
+
+            <!-- Identification Container -->
+            <div id="id-container" class="input-group" style="display: none;">
+                <input type="text" id="id-input" class="text-input" placeholder="Type your answer here..." autocomplete="off">
+                <button class="btn btn-success" onclick="checkIdentificationAnswer()">Submit Answer</button>
+            </div>
+
+            <div class="feedback-message" id="feedback"></div>
+        </div>
+
+        <!-- RESULTS SCREEN -->
+        <div id="result-screen" class="screen">
+            <div class="mascot">🌟</div>
+            <h2>Excellent! You Finished the COMPUTER 3 - TERM 1 - REVIEWER GAME!</h2>
+
+            <div class="stats-card">
+                <div class="stats-row"><span>Final Score:</span><strong id="res-score">0 / 30</strong></div>
+                <div class="stats-row"><span>Correct Answers:</span><strong id="res-correct">0</strong></div>
+                <div class="stats-row"><span>Total Attempts:</span><strong id="res-attempts">0</strong></div>
+                <div class="stats-row"><span>Highest Score:</span><strong id="res-high">0 / 30</strong></div>
+            </div>
+
+            <div class="menu-buttons">
+                <button class="btn btn-primary" onclick="restartGame()">🔄 Play Again</button>
+                <button class="btn btn-secondary" onclick="goHome()">🏠 Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. GAME SETTINGS
+        // ==========================================
+        const TIMER_LIMIT = 60;
+        let currentMode = 'mc'; // 'mc' or 'id'
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let correctAnswersCount = 0;
+        let totalAttempts = 0;
+        let timer = TIMER_LIMIT;
+        let timerInterval = null;
+        let sfxMuted = false;
+        let bgmMuted = false;
+        let canAnswer = true;
+
+        // ==========================================
+        // 2. QUESTIONS DATABASE (Normalized Case Options)
+        // ==========================================
+        const baseQuestions = [
+            { q: "What screen shows the account and password entry boxes?", choices: ["Login", "Start", "Lock", "Environment"], answer: "Login" },
+            { q: "What screen displays tiles and the Windows Start Menu?", choices: ["Start", "Login", "Lock", "Environment"], answer: "Start" },
+            { q: "What screen displays the time, date, and a background picture?", choices: ["Lock", "Start", "Login", "Environment"], answer: "Lock" },
+            { q: "What refers to everything visible on the computer screen?", choices: ["Environment", "Taskbar", "System tray", "Desktop icon"], answer: "Environment" },
+            { q: "Which window control in the upper-right corner exits an active window?", choices: ["Close button", "Minimize button", "Maximize button", "Start button"], answer: "Close button" },
+            { q: "What is the rightmost part of the taskbar?", choices: ["System tray", "Start menu", "Title bar", "Control panel"], answer: "System tray" },
+            { q: "What is the most popular operating system created by Microsoft?", choices: ["Windows", "Apple", "Linux", "Android"], answer: "Windows" },
+            { q: "What credential on the Login Screen protects the computer?", choices: ["Password", "Username", "Tile", "Wallpaper"], answer: "Password" },
+            { q: "What core software processes commands and lets you use the computer?", choices: ["Operating system", "Desktop environment", "Recycle bin", "Control panel"], answer: "Operating system" },
+            { q: "What GUI allows users to access OS applications and services?", choices: ["Desktop environment", "Operating system", "System tray", "Start screen"], answer: "Desktop environment" },
+            { q: "What is the first screen visible upon turning on or waking the computer?", choices: ["Lock screen", "Login screen", "Start screen", "Desktop environment"], answer: "Lock screen" },
+            { q: "Where do users enter credentials on a password-protected computer?", choices: ["Login screen", "Lock screen", "Start screen", "Control panel"], answer: "Login screen" },
+            { q: "What interface displays immediately after signing in?", choices: ["Start screen", "Lock screen", "Login screen", "System tray"], answer: "Start screen" },
+            { q: "What are the colorful shortcut buttons on the Start Screen?", choices: ["Tiles", "Icons", "Windows", "Buttons"], answer: "Tiles" },
+            { q: "What bottom bar contains the main menu and system tray?", choices: ["Taskbar", "Title bar", "Scroll bar", "Tool bar"], answer: "Taskbar" },
+            { q: "What shortcut key quickly opens File Explorer?", choices: ["Windows logo + E", "Windows logo + D", "Ctrl + Alt + Del", "Windows logo + L"], answer: "Windows logo + E" },
+            { q: "Which control button shrinks the active window?", choices: ["Minimize button", "Close button", "Maximize button", "Start button"], answer: "Minimize button" },
+            { q: "Which control button expands a window to fill the screen?", choices: ["Maximize button", "Minimize button", "Close button", "Exit button"], answer: "Maximize button" },
+            { q: "Should you group extra tools together to keep the interface clutter-free?", choices: ["True", "False"], answer: "True" },
+            { q: "Is using familiar UI elements like sliders and checkboxes effective?", choices: ["True", "False"], answer: "True" },
+            { q: "Is personalization the technique where users manually save favorite themes?", choices: ["True", "False"], answer: "True" },
+            { q: "Do clear labels and pictures help make an interface clear?", choices: ["True", "False"], answer: "True" },
+            { q: "Should a great interface avoid personalization and customization?", choices: ["False", "True"], answer: "False" },
+            { q: "What icon temporarily keeps deleted files?", choices: ["Recycle bin", "Control panel", "File explorer", "Search icon"], answer: "Recycle bin" },
+            { q: "What tool is used to manage computer settings?", choices: ["Control panel", "Recycle bin", "Taskbar", "System tray"], answer: "Control panel" },
+            { q: "What icon is used to search for apps, files, or settings?", choices: ["Search icon", "Windows icon", "Recycle bin", "File explorer"], answer: "Search icon" },
+            { q: "What icon is clicked to go to the Start screen?", choices: ["Windows icon", "Search icon", "Recycle bin", "File explorer"], answer: "Windows icon" },
+            { q: "What icon displays all folders and files stored on the computer?", choices: ["File explorer", "Control panel", "System tray", "Recycle bin"], answer: "File explorer" },
+            { q: "What image element sits behind your desktop icons as a decorative backdrop?", choices: ["Wallpaper", "Tile", "Icon", "Taskbar"], answer: "Wallpaper" },
+            { q: "What small image or graphic representation opens a program when clicked?", choices: ["Icon", "Wallpaper", "Tile", "Taskbar"], answer: "Icon" }
+        ];
+
+        // ==========================================
+        // 3. UPBEAT SOUND SYSTEM (AudioSynthesizer)
+        // ==========================================
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playTone(freq, type, duration) {
+            if (sfxMuted) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.value = freq;
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playSound(type) {
+            if (sfxMuted) return;
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            if (type === 'correct') {
+                playTone(523.25, 'triangle', 0.1);
+                setTimeout(() => playTone(659.25, 'triangle', 0.1), 80);
+                setTimeout(() => playTone(783.99, 'triangle', 0.1), 160);
+                setTimeout(() => playTone(1046.50, 'sine', 0.25), 240);
+            } else if (type === 'wrong') {
+                playTone(300, 'sine', 0.15);
+                setTimeout(() => playTone(250, 'sine', 0.2), 120);
+            } else if (type === 'click') {
+                playTone(587.33, 'sine', 0.04);
+            } else if (type === 'tick') {
+                playTone(987.77, 'triangle', 0.04);
+            }
+        }
+
+        let bgmInterval = null;
+        function startBGM() {
+            if (bgmInterval || bgmMuted) return;
+            const upbeatMelody = [
+                523.25, 659.25, 783.99, 659.25, 
+                523.25, 783.99, 880.00, 783.99, 
+                659.25, 783.99, 1046.50, 783.99,
+                880.00, 783.99, 659.25, 587.33
+            ];
+            let noteIdx = 0;
+            bgmInterval = setInterval(() => {
+                if (!bgmMuted) {
+                    playTone(upbeatMelody[noteIdx], 'triangle', 0.18);
+                    noteIdx = (noteIdx + 1) % upbeatMelody.length;
+                }
+            }, 250);
+        }
+
+        function stopBGM() {
+            if (bgmInterval) {
+                clearInterval(bgmInterval);
+                bgmInterval = null;
+            }
+        }
+
+        function toggleSFX() {
+            sfxMuted = !sfxMuted;
+            document.getElementById('sfx-btn').innerText = sfxMuted ? '🔇' : '🔊';
+        }
+
+        function toggleBGM() {
+            bgmMuted = !bgmMuted;
+            document.getElementById('bgm-btn').innerText = bgmMuted ? '🔕' : '🎵';
+            if (bgmMuted) {
+                stopBGM();
+            } else {
+                startBGM();
+            }
+        }
+
+        // ==========================================
+        // 4. TIMER SYSTEM
+        // ==========================================
+        function startTimer() {
+            clearInterval(timerInterval);
+            timer = TIMER_LIMIT;
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timer--;
+                updateTimerDisplay();
+
+                if (timer <= 10 && timer > 0) {
+                    playSound('tick');
+                }
+
+                if (timer <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const timerDisplay = document.getElementById('timer-display');
+            const timerBox = document.getElementById('timer-box');
+            timerDisplay.innerText = timer;
+
+            if (timer <= 10) {
+                timerBox.classList.add('warning');
+            } else {
+                timerBox.classList.remove('warning');
+            }
+        }
+
+        function handleTimeout() {
+            playSound('wrong');
+            showFeedback("Time's Up! Try Again. 😊", false);
+            canAnswer = true;
+            setTimeout(() => {
+                startTimer();
+            }, 2000);
+        }
+
+        // ==========================================
+        // 5. USER INTERFACE & GAME FLOW
+        // ==========================================
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function goHome() {
+            playSound('click');
+            clearInterval(timerInterval);
+            showScreen('start-screen');
+        }
+
+        function shuffle(array) {
+            return array.sort(() => Math.random() - 0.5);
+        }
+
+        function startGame(mode) {
+            playSound('click');
+            startBGM();
+            currentMode = mode;
+            score = 0;
+            correctAnswersCount = 0;
+            totalAttempts = 0;
+            currentIndex = 0;
+
+            currentQuestions = shuffle(JSON.parse(JSON.stringify(baseQuestions)));
+
+            document.getElementById('score-display').innerText = score;
+            showScreen('game-screen');
+
+            if (mode === 'mc') {
+                document.getElementById('mc-container').style.display = 'grid';
+                document.getElementById('id-container').style.display = 'none';
+            } else {
+                document.getElementById('mc-container').style.display = 'none';
+                document.getElementById('id-container').style.display = 'flex';
+                
+                document.getElementById('id-input').onkeyup = function(e) {
+                    if (e.key === 'Enter') checkIdentificationAnswer();
+                };
+            }
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            canAnswer = true;
+            document.getElementById('feedback').innerText = '';
+            document.getElementById('id-input').value = '';
+            
+            const qData = currentQuestions[currentIndex];
+            document.getElementById('question-text').innerText = qData.q;
+            document.getElementById('question-count').innerText = `Q ${currentIndex + 1}/${currentQuestions.length}`;
+            
+            const progPercent = (currentIndex / currentQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progPercent}%`;
+
+            if (currentMode === 'mc') {
+                const optionsContainer = document.getElementById('mc-container');
+                optionsContainer.innerHTML = '';
+                
+                const labels = ['A', 'B', 'C', 'D'];
+                const shuffledOptions = shuffle([...qData.choices]);
+                shuffledOptions.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerText = `${labels[idx] || ''}. ${opt}`;
+                    btn.onclick = () => checkMultipleChoiceAnswer(opt);
+                    optionsContainer.appendChild(btn);
+                });
+            }
+
+            startTimer();
+        }
+
+        function showFeedback(text, isCorrect) {
+            const fb = document.getElementById('feedback');
+            fb.innerText = text;
+            fb.className = `feedback-message ${isCorrect ? 'feedback-correct' : 'feedback-wrong'}`;
+        }
+
+        function checkMultipleChoiceAnswer(selectedOption) {
+            if (!canAnswer) return;
+            totalAttempts++;
+            playSound('click');
+
+            const currentQ = currentQuestions[currentIndex];
+            if (selectedOption.toLowerCase() === currentQ.answer.toLowerCase()) {
+                handleCorrectAnswer();
+            } else {
+                handleWrongAnswer();
+            }
+        }
+
+        function checkIdentificationAnswer() {
+            if (!canAnswer) return;
+            const inputVal = document.getElementById('id-input').value.trim();
+            if (!inputVal) return;
+
+            totalAttempts++;
+            playSound('click');
+
+            const currentQ = currentQuestions[currentIndex];
+            
+            const cleanInput = inputVal.toLowerCase().replace(/\s+/g, '');
+            const cleanTarget = currentQ.answer.toLowerCase().replace(/\s+/g, '');
+
+            if (cleanInput === cleanTarget) {
+                handleCorrectAnswer();
+            } else {
+                handleWrongAnswer();
+            }
+        }
+
+        function handleCorrectAnswer() {
+            canAnswer = false;
+            clearInterval(timerInterval);
+            score += 1;
+            correctAnswersCount++;
+            document.getElementById('score-display').innerText = score;
+
+            playSound('correct');
+            showFeedback("Great Job! 🎉", true);
+            triggerConfetti();
+
+            setTimeout(() => {
+                currentIndex++;
+                if (currentIndex < currentQuestions.length) {
+                    loadQuestion();
+                } else {
+                    endGame();
+                }
+            }, 1500);
+        }
+
+        function handleWrongAnswer() {
+            playSound('wrong');
+            showFeedback("Try Again! 😊", false);
+        }
+
+        function endGame() {
+            clearInterval(timerInterval);
+            
+            const storageKey = `comp3_highscore_30_${currentMode}`;
+            let highScore = localStorage.getItem(storageKey) || 0;
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem(storageKey, highScore);
+            }
+
+            document.getElementById('res-score').innerText = `${score} / 30`;
+            document.getElementById('res-correct').innerText = correctAnswersCount;
+            document.getElementById('res-attempts').innerText = totalAttempts;
+            document.getElementById('res-high').innerText = `${highScore} / 30`;
+
+            showScreen('result-screen');
+            triggerConfetti();
+        }
+
+        function restartGame() {
+            startGame(currentMode);
+        }
+
+        // ==========================================
+        // 6. CONFETTI ANIMATION
+        // ==========================================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiParticles = [];
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        function triggerConfetti() {
+            resizeCanvas();
+            confettiParticles = [];
+            const colors = ['#FF5252', '#FF9F43', '#2ECC71', '#4A90E2', '#E040FB'];
+
+            for (let i = 0; i < 60; i++) {
+                confettiParticles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 10,
+                    vy: (Math.random() - 0.5) * 10 - 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 6 + 4,
+                    life: 100
+                });
+            }
+            requestAnimationFrame(updateConfetti);
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let alive = false;
+
+            confettiParticles.forEach(p => {
+                if (p.life > 0) {
+                    alive = true;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.1;
+                    p.life -= 2;
+
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                }
+            });
+
+            if (alive) {
+                requestAnimationFrame(updateConfetti);
+            }
+        }
+    </script>
+</body>
+</html>
