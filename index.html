@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COMPUTER 3 - TERM 1 - REVIEWER GAME PREPARED BY TEACHER MARY</title>
+    <title>MAKABANSA - TERM 1 - REVIEWER GAME INIHANDA NI TEACHER MARY</title>
     <style>
-        /* CSS STYLES */
         :root {
             --primary: #4A90E2;
             --secondary: #FF9F43;
@@ -48,7 +47,6 @@
             flex-direction: column;
         }
 
-        /* HEADER */
         header {
             background: var(--primary);
             color: white;
@@ -58,7 +56,7 @@
         }
 
         header h1 {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
             margin-bottom: 2px;
         }
@@ -97,7 +95,6 @@
             box-shadow: none;
         }
 
-        /* SCREENS */
         .screen {
             display: none;
             padding: 20px;
@@ -112,7 +109,6 @@
             display: flex;
         }
 
-        /* START SCREEN */
         .mascot {
             font-size: 4.5rem;
             margin: 10px 0;
@@ -164,9 +160,7 @@
         .btn-primary { background: var(--primary); color: white; }
         .btn-secondary { background: var(--secondary); color: white; }
         .btn-success { background: var(--success); color: white; }
-        .btn-danger { background: var(--danger); color: white; }
 
-        /* GAMEPLAY HUD */
         .hud {
             display: flex;
             justify-content: space-between;
@@ -213,7 +207,6 @@
             to { transform: scale(1.1); }
         }
 
-        /* QUESTION BOX */
         .question-card {
             background: #34495E;
             color: white;
@@ -230,7 +223,6 @@
             box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
         }
 
-        /* OPTIONS & INPUT */
         .options-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -279,7 +271,6 @@
             outline: none;
         }
 
-        /* FEEDBACK OVERLAY */
         .feedback-message {
             margin-top: 15px;
             font-size: 1.2rem;
@@ -290,7 +281,6 @@
         .feedback-correct { color: var(--success); }
         .feedback-wrong { color: var(--danger); }
 
-        /* RESULTS SCREEN */
         .stats-card {
             background: #F8F9FA;
             border-radius: 12px;
@@ -309,7 +299,6 @@
             font-size: 1rem;
         }
 
-        /* CONFETTI CANVAS */
         #confetti-canvas {
             position: absolute;
             top: 0;
@@ -326,22 +315,20 @@
     <div class="game-container">
         <canvas id="confetti-canvas"></canvas>
         
-        <!-- HEADER -->
         <header>
-            <h1>COMPUTER 3 - TERM 1 - REVIEWER GAME</h1>
-            <p>PREPARED BY TEACHER MARY</p>
+            <h1>MAKABANSA - TERM 1 - REVIEWER GAME</h1>
+            <p>INIHANDA NI TEACHER MARY</p>
             <div class="sound-controls">
-                <button class="icon-btn" id="sfx-btn" onclick="toggleSFX()" title="Sound Effects">🔊</button>
-                <button class="icon-btn" id="bgm-btn" onclick="toggleBGM()" title="Background Music">🎵</button>
+                <button class="icon-btn" id="sfx-btn" onclick="toggleSFX()" title="Mga Tunog">🔊</button>
+                <button class="icon-btn" id="bgm-btn" onclick="toggleBGM()" title="Tugtog">🎵</button>
             </div>
         </header>
 
-        <!-- START SCREEN -->
         <div id="start-screen" class="screen active">
             <div class="mascot">👩‍🏫</div>
             <div class="welcome-card">
-                <h2>Welcome Students!</h2>
-                <p>Select a mode below to test your computer skills! (30 Questions - 1 Point Each)</p>
+                <h2>Maligayang Pagdating, Mag-aaral!</h2>
+                <p>Pumili ng mode para simulan ang interactive quiz! (30 Tanong - 1 Iskor Bawat Isa)</p>
             </div>
             <div class="menu-buttons">
                 <button class="btn btn-primary" onclick="startGame('mc')">🎮 Multiple Choice Reviewer</button>
@@ -349,15 +336,14 @@
             </div>
         </div>
 
-        <!-- GAMEPLAY SCREEN -->
         <div id="game-screen" class="screen">
             <div class="hud">
-                <button class="icon-btn" onclick="goHome()" title="Home Screen">🏠</button>
-                <span id="question-count">Q 1/30</span>
+                <button class="icon-btn" onclick="goHome()" title="Bumalik sa Menu">🏠</button>
+                <span id="question-count">Tanong</span>
                 <div class="timer-box" id="timer-box">
                     ⏳ <span id="timer-display">60</span>s
                 </div>
-                <span>Score: <span id="score-display">0</span>/30</span>
+                <span>Iskor: <span id="score-display">0</span>/30</span>
             </div>
 
             <div class="progress-container">
@@ -365,46 +351,41 @@
             </div>
 
             <div class="question-card" id="question-text">
-                Question goes here...
+                Lagayan ng tanong...
             </div>
 
-            <!-- Multiple Choice Container -->
             <div id="mc-container" class="options-grid"></div>
 
-            <!-- Identification Container -->
             <div id="id-container" class="input-group" style="display: none;">
-                <input type="text" id="id-input" class="text-input" placeholder="Type your answer here..." autocomplete="off">
-                <button class="btn btn-success" onclick="checkIdentificationAnswer()">Submit Answer</button>
+                <input type="text" id="id-input" class="text-input" placeholder="I-type ang iyong sagot dito..." autocomplete="off">
+                <button class="btn btn-success" onclick="checkIdentificationAnswer()">Ipasok ang Sagot</button>
             </div>
 
             <div class="feedback-message" id="feedback"></div>
         </div>
 
-        <!-- RESULTS SCREEN -->
         <div id="result-screen" class="screen">
             <div class="mascot">🌟</div>
-            <h2>Excellent! You Finished the COMPUTER 3 - TERM 1 - REVIEWER GAME!</h2>
+            <h2>Mahusay! Natapos mo ang MAKABANSA - TERM 1 - REVIEWER GAME!</h2>
 
             <div class="stats-card">
-                <div class="stats-row"><span>Final Score:</span><strong id="res-score">0 / 30</strong></div>
-                <div class="stats-row"><span>Correct Answers:</span><strong id="res-correct">0</strong></div>
-                <div class="stats-row"><span>Total Attempts:</span><strong id="res-attempts">0</strong></div>
-                <div class="stats-row"><span>Highest Score:</span><strong id="res-high">0 / 30</strong></div>
+                <div class="stats-row"><span>Kabuuang Iskor:</span><strong id="res-score">0 / 30</strong></div>
+                <div class="stats-row"><span>Mga Tamang Sagot:</span><strong id="res-correct">0</strong></div>
+                <div class="stats-row"><span>Kabuuang Pagsubok:</span><strong id="res-attempts">0</strong></div>
+                <div class="stats-row"><span>Pinakamataas na Iskor:</span><strong id="res-high">0 / 30</strong></div>
             </div>
 
             <div class="menu-buttons">
-                <button class="btn btn-primary" onclick="restartGame()">🔄 Play Again</button>
-                <button class="btn btn-secondary" onclick="goHome()">🏠 Back to Menu</button>
+                <button class="btn btn-primary" onclick="restartGame()">🔄 Maglaro Muli</button>
+                <button class="btn btn-secondary" onclick="goHome()">🏠 Bumalik sa Menu</button>
             </div>
         </div>
     </div>
 
     <script>
-        // ==========================================
-        // 1. GAME SETTINGS
-        // ==========================================
+        // // GAME SETTINGS
         const TIMER_LIMIT = 60;
-        let currentMode = 'mc'; // 'mc' or 'id'
+        let currentMode = 'mc';
         let currentQuestions = [];
         let currentIndex = 0;
         let score = 0;
@@ -416,45 +397,41 @@
         let bgmMuted = false;
         let canAnswer = true;
 
-        // ==========================================
-        // 2. QUESTIONS DATABASE (Normalized Case Options)
-        // ==========================================
+        // // QUESTIONS DATABASE
         const baseQuestions = [
-            { q: "What screen shows the account and password entry boxes?", choices: ["Login", "Start", "Lock", "Environment"], answer: "Login" },
-            { q: "What screen displays tiles and the Windows Start Menu?", choices: ["Start", "Login", "Lock", "Environment"], answer: "Start" },
-            { q: "What screen displays the time, date, and a background picture?", choices: ["Lock", "Start", "Login", "Environment"], answer: "Lock" },
-            { q: "What refers to everything visible on the computer screen?", choices: ["Environment", "Taskbar", "System tray", "Desktop icon"], answer: "Environment" },
-            { q: "Which window control in the upper-right corner exits an active window?", choices: ["Close button", "Minimize button", "Maximize button", "Start button"], answer: "Close button" },
-            { q: "What is the rightmost part of the taskbar?", choices: ["System tray", "Start menu", "Title bar", "Control panel"], answer: "System tray" },
-            { q: "What is the most popular operating system created by Microsoft?", choices: ["Windows", "Apple", "Linux", "Android"], answer: "Windows" },
-            { q: "What credential on the Login Screen protects the computer?", choices: ["Password", "Username", "Tile", "Wallpaper"], answer: "Password" },
-            { q: "What core software processes commands and lets you use the computer?", choices: ["Operating system", "Desktop environment", "Recycle bin", "Control panel"], answer: "Operating system" },
-            { q: "What GUI allows users to access OS applications and services?", choices: ["Desktop environment", "Operating system", "System tray", "Start screen"], answer: "Desktop environment" },
-            { q: "What is the first screen visible upon turning on or waking the computer?", choices: ["Lock screen", "Login screen", "Start screen", "Desktop environment"], answer: "Lock screen" },
-            { q: "Where do users enter credentials on a password-protected computer?", choices: ["Login screen", "Lock screen", "Start screen", "Control panel"], answer: "Login screen" },
-            { q: "What interface displays immediately after signing in?", choices: ["Start screen", "Lock screen", "Login screen", "System tray"], answer: "Start screen" },
-            { q: "What are the colorful shortcut buttons on the Start Screen?", choices: ["Tiles", "Icons", "Windows", "Buttons"], answer: "Tiles" },
-            { q: "What bottom bar contains the main menu and system tray?", choices: ["Taskbar", "Title bar", "Scroll bar", "Tool bar"], answer: "Taskbar" },
-            { q: "What shortcut key quickly opens File Explorer?", choices: ["Windows logo + E", "Windows logo + D", "Ctrl + Alt + Del", "Windows logo + L"], answer: "Windows logo + E" },
-            { q: "Which control button shrinks the active window?", choices: ["Minimize button", "Close button", "Maximize button", "Start button"], answer: "Minimize button" },
-            { q: "Which control button expands a window to fill the screen?", choices: ["Maximize button", "Minimize button", "Close button", "Exit button"], answer: "Maximize button" },
-            { q: "Should you group extra tools together to keep the interface clutter-free?", choices: ["True", "False"], answer: "True" },
-            { q: "Is using familiar UI elements like sliders and checkboxes effective?", choices: ["True", "False"], answer: "True" },
-            { q: "Is personalization the technique where users manually save favorite themes?", choices: ["True", "False"], answer: "True" },
-            { q: "Do clear labels and pictures help make an interface clear?", choices: ["True", "False"], answer: "True" },
-            { q: "Should a great interface avoid personalization and customization?", choices: ["False", "True"], answer: "False" },
-            { q: "What icon temporarily keeps deleted files?", choices: ["Recycle bin", "Control panel", "File explorer", "Search icon"], answer: "Recycle bin" },
-            { q: "What tool is used to manage computer settings?", choices: ["Control panel", "Recycle bin", "Taskbar", "System tray"], answer: "Control panel" },
-            { q: "What icon is used to search for apps, files, or settings?", choices: ["Search icon", "Windows icon", "Recycle bin", "File explorer"], answer: "Search icon" },
-            { q: "What icon is clicked to go to the Start screen?", choices: ["Windows icon", "Search icon", "Recycle bin", "File explorer"], answer: "Windows icon" },
-            { q: "What icon displays all folders and files stored on the computer?", choices: ["File explorer", "Control panel", "System tray", "Recycle bin"], answer: "File explorer" },
-            { q: "What image element sits behind your desktop icons as a decorative backdrop?", choices: ["Wallpaper", "Tile", "Icon", "Taskbar"], answer: "Wallpaper" },
-            { q: "What small image or graphic representation opens a program when clicked?", choices: ["Icon", "Wallpaper", "Tile", "Taskbar"], answer: "Icon" }
+            { q: "Ang bagong bilang ng mga isla sa bansa matapos ang pagsusuri ng NAMRIA noong 2017.", choices: ["7,641", "7,107", "7,500", "8,000"], answer: "7,641" },
+            { q: "Ang muling itinatag na rehiyon (Rehiyon XVIII) noong 2024 na binubuo ng Negros Occidental, Bacolod, Negros Oriental, at Siquijor.", choices: ["Negros Island Region", "Bicol Region", "Ilocos Region", "Davao Region"], answer: "Negros Island Region" },
+            { q: "Ang kautusan ni Pangulong Diosdado Macapagal noong 1962 na naglipat ng Araw ng Kalayaan sa Hunyo 12.", choices: ["Proklamasyon Blg. 28", "Proklamasyon Blg. 1081", "Proklamasyon Blg. 339", "Kautusan Blg. 1"], answer: "Proklamasyon Blg. 28" },
+            { q: "Ang malawakang paghihimagsik ng mga Pilipino laban sa pang-aabuso ng mga Espanyol.", choices: ["Rebolusyong Pilipino", "Digmaang World War II", "People Power Revolution", "Kilusang Propaganda"], answer: "Rebolusyong Pilipino" },
+            { q: "Ang pagpapahayag ng kasarinlan noong Hunyo 12 na hindi kinilala ng Espanya at Amerika.", choices: ["Deklarasyon ng Kalayaan", "Kasunduan sa Paris", "Kasunduan sa Biak-na-Bato", "Proklamasyon Blg. 28"], answer: "Deklarasyon ng Kalayaan" },
+            { q: "Labanang sumiklab dahil sa hindi pagkilala ng mga Amerikano sa soberanya ng Pilipinas.", choices: ["Digmaang Pilipino-Amerikano", "World War I", "Rebolusyong Espanyol", "Digmaang Tsino"], answer: "Digmaang Pilipino-Amerikano" },
+            { q: "Ang mga dayuhang umagaw at sumakop sa Pilipinas mula 1942 hanggang 1945.", choices: ["Hapones", "Espanyol", "Amerikano", "Ingles"], answer: "Hapones" },
+            { q: "Isang sinaunang kagamitan na tumatantya sa oras gamit ang anino mula sa sikat ng araw.", choices: ["Kuwadrante (Sundial)", "Relo", "Kompas", "Teleskopyo"], answer: "Kuwadrante (Sundial)" },
+            { q: "Matibay na tirahan noong panahon ng Espanyol na may batong pundasyon sa ibaba at kahoy sa itaas.", choices: ["Bahay-na-bato", "Bahay Kubo", "Kubo", "Mansion"], answer: "Bahay-na-bato" },
+            { q: "Isang napakalaki at napakamarangyang uri ng bahay para sa mga mayayamang pamilya sa kasalukuyan.", choices: ["Mansiyon", "Bahay-na-bato", "Bahay Kubo", "Apartment"], answer: "Mansiyon" },
+            { q: "Tanyag na pampasaherong sasakyan noon na hinihila ng isang kabayo at may dalawang gulong.", choices: ["Kalesa", "Dyipni", "Traysikel", "Kotse"], answer: "Kalesa" },
+            { q: "Tinaguriang \"Hari ng Kalsada\" na nagmula sa mga naiwang military jeep ng mga Amerikano.", choices: ["Dyipni", "Kalesa", "Bus", "Trak"], answer: "Dyipni" },
+            { q: "Ang kalipunan ng mga mahahalagang pangyayari na naganap sa nakalipas na panahon sa isang lugar.", choices: ["Kasaysayan", "Geografia", "Sining", "Sayaw"], answer: "Kasaysayan" },
+            { q: "Ang itinalagang Buwan ng Kasaysayan sa Pilipinas sa bisa ng Proklamasyon Blg. 339.", choices: ["Agosto", "Hunyo", "Enero", "Disyembre"], answer: "Agosto" },
+            { q: "Ang unang Gobernador-Heneral ng Pilipinas na itinalaga noong 1565.", choices: ["Miguel Lopez de Legazpi", "Ruy Lopez de Villalobos", "Ferdinand Magellan", "Jose Rizal"], answer: "Miguel Lopez de Legazpi" },
+            { q: "Kasunduan noong 1897 para sa pansamantalang tigil-putukan at pagpapatapon sa mga lider sa Hong Kong.", choices: ["Kasunduan sa Biak-na-Bato", "Kasunduan sa Paris", "Kasunduan sa Maynila", "Kasunduan sa Tordesillas"], answer: "Kasunduan sa Biak-na-Bato" },
+            { q: "Ang pambansang pagdiriwang tuwing Hunyo 12 upang gunitain ang kasarinlan ng bansa.", choices: ["Araw ng Kalayaan", "Araw ng Kagitingan", "Araw ng mga Bayani", "Araw ng Manggagawa"], answer: "Araw ng Kalayaan" },
+            { q: "Ang kasunduan noong 1898 kung saan ibinigay o ipinagbili ng Espanya ang Pilipinas sa Amerika.", choices: ["Kasunduan sa Paris", "Kasunduan sa Biak-na-Bato", "Kasunduan sa Maynila", "Kasunduan sa Washington"], answer: "Kasunduan sa Paris" },
+            { q: "Ang heneral na namuno sa pagpapalaya ng Pilipinas mula sa pananakop ng mga Hapones.", choices: ["Hen. Douglas MacArthur", "Hen. Emilio Aguinaldo", "Hen. Antonio Luna", "Hen. Dwight Eisenhower"], answer: "Hen. Douglas MacArthur" },
+            { q: "Ang nilagdaang kasunduan noong Hulyo 4, 1946 para sa ganap na kalayaan mula sa Estados Unidos.", choices: ["Kasunduan sa Maynila", "Kasunduan sa Paris", "Kasunduan sa Biak-na-Bato", "Proklamasyon Blg. 28"], answer: "Kasunduan sa Maynila" },
+            { q: "Sapilitang paglakad ng 140 kilometro ng mga bilanggong sundalo mula Bataan hanggang Pampanga noong 1942.", choices: ["Death March", "Long March", "Bataan Walk", "Freedom March"], answer: "Death March" },
+            { q: "Pagdiriwang tuwing Abril 9 para parangalan ang sakripisyo ng mga sundalo sa Bataan.", choices: ["Araw ng Kagitingan", "Araw ng Kalayaan", "Araw ng mga Puso", "Araw ng Bonifacio"], answer: "Araw ng Kagitingan" },
+            { q: "Ang mapayapang pag-aalsa noong Pebrero 25, 1986 na nagpatalsik sa diktadura.", choices: ["EDSA People Power Revolution", "Rebolusyong Pilipino", "Digmaang Katipunan", "Kilusang Propaganda"], answer: "EDSA People Power Revolution" },
+            { q: "Tukuyin kung NOON o NGAYON: Palayok", choices: ["Noon", "Ngayon"], answer: "Noon" },
+            { q: "Tukuyin kung NOON o NGAYON: Rice cooker", choices: ["Ngayon", "Noon"], answer: "Ngayon" },
+            { q: "Tukuyin kung NOON o NGAYON: Banga", choices: ["Noon", "Ngayon"], answer: "Noon" },
+            { q: "Tukuyin kung NOON o NGAYON: Termos", choices: ["Ngayon", "Noon"], answer: "Ngayon" },
+            { q: "Tukuyin kung NOON o NGAYON: Gasera", choices: ["Noon", "Ngayon"], answer: "Noon" },
+            { q: "Tukuyin kung NOON o NGAYON: LED Bulb", choices: ["Ngayon", "Noon"], answer: "Ngayon" },
+            { q: "Tukuyin kung NOON o NGAYON: Handheld fan", choices: ["Ngayon", "Noon"], answer: "Ngayon" }
         ];
 
-        // ==========================================
-        // 3. UPBEAT SOUND SYSTEM (AudioSynthesizer)
-        // ==========================================
+        // // SOUND SYSTEM
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
         function playTone(freq, type, duration) {
@@ -533,9 +510,7 @@
             }
         }
 
-        // ==========================================
-        // 4. TIMER SYSTEM
-        // ==========================================
+        // // TIMER SYSTEM
         function startTimer() {
             clearInterval(timerInterval);
             timer = TIMER_LIMIT;
@@ -570,16 +545,14 @@
 
         function handleTimeout() {
             playSound('wrong');
-            showFeedback("Time's Up! Try Again. 😊", false);
+            showFeedback("Ubos na ang Oras! Subukan Ulit. 😊", false);
             canAnswer = true;
             setTimeout(() => {
                 startTimer();
             }, 2000);
         }
 
-        // ==========================================
-        // 5. USER INTERFACE & GAME FLOW
-        // ==========================================
+        // // USER INTERFACE & GAME FUNCTIONS
         function showScreen(screenId) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(screenId).classList.add('active');
@@ -631,7 +604,7 @@
             
             const qData = currentQuestions[currentIndex];
             document.getElementById('question-text').innerText = qData.q;
-            document.getElementById('question-count').innerText = `Q ${currentIndex + 1}/${currentQuestions.length}`;
+            document.getElementById('question-count').innerText = `${currentIndex + 1} / ${currentQuestions.length}`;
             
             const progPercent = (currentIndex / currentQuestions.length) * 100;
             document.getElementById('progress-bar').style.width = `${progPercent}%`;
@@ -640,12 +613,11 @@
                 const optionsContainer = document.getElementById('mc-container');
                 optionsContainer.innerHTML = '';
                 
-                const labels = ['A', 'B', 'C', 'D'];
                 const shuffledOptions = shuffle([...qData.choices]);
-                shuffledOptions.forEach((opt, idx) => {
+                shuffledOptions.forEach((opt) => {
                     const btn = document.createElement('button');
                     btn.className = 'option-btn';
-                    btn.innerText = `${labels[idx] || ''}. ${opt}`;
+                    btn.innerText = opt;
                     btn.onclick = () => checkMultipleChoiceAnswer(opt);
                     optionsContainer.appendChild(btn);
                 });
@@ -701,7 +673,7 @@
             document.getElementById('score-display').innerText = score;
 
             playSound('correct');
-            showFeedback("Great Job! 🎉", true);
+            showFeedback("Magaling! 🎉", true);
             triggerConfetti();
 
             setTimeout(() => {
@@ -716,13 +688,13 @@
 
         function handleWrongAnswer() {
             playSound('wrong');
-            showFeedback("Try Again! 😊", false);
+            showFeedback("Subukan Ulit! 😊", false);
         }
 
         function endGame() {
             clearInterval(timerInterval);
             
-            const storageKey = `comp3_highscore_30_${currentMode}`;
+            const storageKey = `makabansa_highscore_30_${currentMode}`;
             let highScore = localStorage.getItem(storageKey) || 0;
             if (score > highScore) {
                 highScore = score;
@@ -742,9 +714,7 @@
             startGame(currentMode);
         }
 
-        // ==========================================
-        // 6. CONFETTI ANIMATION
-        // ==========================================
+        // // CONFETTI ANIMATION SYSTEM
         const canvas = document.getElementById('confetti-canvas');
         const ctx = canvas.getContext('2d');
         let confettiParticles = [];
